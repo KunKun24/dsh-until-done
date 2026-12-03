@@ -1,6 +1,2 @@
 node_modules/
-.npm-cache/
-*.log
 *.tgz
-.DS_Store
-.playwright-mcp/

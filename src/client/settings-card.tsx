@@ -366,6 +366,56 @@ const textDefaults: Partial<Record<FieldName, SettingsCardKey>> = {
 
 const REPOSITORY_URL = 'https://github.com/KunKun24/dsh-until-done';
 
+const PLUGIN_VERSION = '1.3.0';
+const UPDATE_KEY = 'dsh-update:KunKun24/dsh-until-done';
+
+function compareVersion(a: string, b: string): number {
+  const pa = String(a || '').replace(/^v/, '').split('.').map(x => Number(x) || 0);
+  const pb = String(b || '').replace(/^v/, '').split('.').map(x => Number(x) || 0);
+  for (let i = 0; i < 3; i += 1) {
+    const d = (pa[i] || 0) - (pb[i] || 0);
+    if (d) return d > 0 ? 1 : -1;
+  }
+  return 0;
+}
+
+/** 更新提示: 打开设置卡片时比对最新 Release, 失败静默。 */
+function UpdateNotice() {
+  const [latest, setLatest] = useState('');
+  useEffect(() => {
+    try {
+      const cached = JSON.parse(window.localStorage.getItem(UPDATE_KEY) || 'null');
+      if (cached && Date.now() - cached.at < 6 * 3600 * 1000) {
+        if (compareVersion(cached.latest, PLUGIN_VERSION) > 0) setLatest(cached.latest);
+        return;
+      }
+    } catch {}
+    fetch('https://api.github.com/repos/KunKun24/dsh-until-done/releases/latest', {
+      headers: { accept: 'application/vnd.github+json' },
+    })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        const tag = String((d && d.tag_name) || '').replace(/^v/, '');
+        if (!tag) return;
+        try { window.localStorage.setItem(UPDATE_KEY, JSON.stringify({ at: Date.now(), latest: tag })); } catch {}
+        if (compareVersion(tag, PLUGIN_VERSION) > 0) setLatest(tag);
+      })
+      .catch(() => {});
+  }, []);
+  if (!latest) return null;
+  return (
+    <a
+      className="dshAcUpdateNotice"
+      href="https://github.com/KunKun24/dsh-until-done/releases/latest"
+      target="_blank"
+      rel="noopener noreferrer"
+      title={`v${latest}`}
+    >
+      v{latest} 可用
+    </a>
+  );
+}
+
 function RepositoryInvite({ t }: { t: (key: SettingsCardKey) => string }) {
   return <p className="dshAcInvite">
     <span className="dshAcInviteStar" aria-hidden="true">★</span>
@@ -375,6 +425,7 @@ function RepositoryInvite({ t }: { t: (key: SettingsCardKey) => string }) {
       {t('repo.link')}
       <svg className="dshAcExternal" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 7 9M11 9v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h3" /></svg>
     </a>
+    <UpdateNotice />
   </p>;
 }
 

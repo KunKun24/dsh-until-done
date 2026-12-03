@@ -69,6 +69,8 @@ const css = `
 .dshAcInviteStar { color: #e9be6d; font-size: 13px; line-height: 1; }
 .dshAcRepoLink { display: inline-flex; align-items: center; gap: 5px; color: var(--dsh-ac-text); text-decoration: none; }
 .dshAcRepoLink:hover { text-decoration: underline; }
+.dshAcUpdateNotice { margin-left: 10px; padding: 1px 7px; border-radius: 999px; font-size: 11px; color: #1a7f37; background: rgba(46,160,67,.12); border: 1px solid rgba(46,160,67,.3); text-decoration: none; }
+.dshAcUpdateNotice:hover { text-decoration: underline; }
 .dshAcRepoLink > svg:first-child { width: 14px; height: 14px; fill: currentColor; }
 .dshAcRepoLink > svg.dshAcExternal { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .dshAcNativeFields { display: flex; flex-direction: column; min-width: 0; }
