@@ -5,6 +5,7 @@
 ![version](https://img.shields.io/badge/version-1.3.0-blue)
 ![license](https://img.shields.io/badge/license-MIT-2ea44f)
 ![dsh](https://img.shields.io/badge/DSH-%E2%89%A50.2.0--rc.2-6f42c1)
+[![downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/KunKun24/dsh-plugin-stats/main/badges/dsh-until-done.json)](https://github.com/KunKun24/dsh-plugin-stats)
 
 模型说“完成了”，但任务才做了一半 —— 让它自己接着干，直到真的收尾。
 
