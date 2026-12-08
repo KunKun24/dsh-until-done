@@ -178,7 +178,7 @@ export class AutoContinueSettingsCardController {
       booleanField('resumePausedGoals'),
       booleanField('pauseWhenOffline'),
       numberField('offlineCheckMs', 1000),
-      numberField('loopMaxIterations', 0),
+      numberField('loopMaxIterations', 200),
       textField('continueTextLoop'),
       textField('continueTextSilent'),
       textField('continueTextInterrupted'),

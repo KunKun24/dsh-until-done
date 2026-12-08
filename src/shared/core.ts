@@ -222,7 +222,7 @@ export const DEFAULT_CONFIG: AutoContinueConfig = {
   resumePausedGoals: false,
   pauseWhenOffline: true,
   offlineCheckMs: 15000,
-  loopMaxIterations: 0,
+  loopMaxIterations: 200,
   requireCompletion: true,
   completionKeyword: '完成',
   completionHintEnabled: true,

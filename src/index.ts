@@ -111,7 +111,7 @@ const settingsFields = {
   /** How often (ms) a held recovery re-checks connectivity. */
   offlineCheckMs: z.natural().min(1000).default(15000),
   /** Autonomous-loop round cap per session; 0 means unlimited. */
-  loopMaxIterations: z.natural().default(0),
+  loopMaxIterations: z.natural().default(200),
   /** Smart-continue: a completed turn keeps working unless the model closes with the completion keyword. */
   requireCompletion: z.boolean().default(true),
   /** Completion keyword; blank selects the built-in default (「完成」 / "DONE"). */
