@@ -28,6 +28,10 @@ Based on [HsiangNianian/dsh-auto-continue](https://github.com/HsiangNianian/dsh-
 - **Composer switch**: the "自动继续" chip toggles it without opening settings
 - **Retry and recovery**: waits, consecutive caps, backoff, offline suspension, startup recovery, loop guards, browser notifications
 
+## Round cap per task
+
+Each session runs at most 200 autonomous rounds, then stops once with a notice; sending a message or turning the loop back on restarts the count. Set the round limit to 0 to allow unlimited rounds again.
+
 ## Installation
 
 **Option 1 — plugin marketplace (recommended)**
